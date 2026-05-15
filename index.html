@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan - Rizal & Novitasari</title>
+    
+    <!-- Mengambil Font dari Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === PENGATURAN DASAR === */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background-color: #fcf9f6; color: #333; text-align: center; }
+        h1, h2 { font-family: 'Great Vibes', cursive; color: #8b5e34; }
+        
+        /* === BAGIAN SAMPUL (HERO) === */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') center/cover;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .hero h1 { font-size: 4rem; color: #fff; margin-bottom: 10px; }
+        .hero p { font-size: 1.2rem; letter-spacing: 2px; }
+        
+        /* === BAGIAN KONTEN UMUM === */
+        section { padding: 60px 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 40px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        
+        /* === HITUNG MUNDUR === */
+        .countdown { display: flex; justify-content: center; gap: 15px; margin-top: 20px; }
+        .time-box { background: #8b5e34; color: white; padding: 15px; border-radius: 10px; min-width: 80px; }
+        .time-box span { display: block; font-size: 2rem; font-weight: bold; }
+        
+        /* === BAGIAN PASANGAN === */
+        .couple-names { font-size: 3rem; margin: 20px 0; }
+        .parents { font-size: 0.9rem; color: #666; }
+
+        /* === BAGIAN ACARA & PETA === */
+        .event-details { margin: 30px 0; text-align: left; background: #fafafa; padding: 20px; border-left: 4px solid #8b5e34; }
+        .map-container iframe { width: 100%; height: 350px; border: 0; border-radius: 10px; margin-top: 20px; }
+
+        /* === BUKU TAMU / RSVP === */
+        form { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; text-align: left; }
+        input, select, textarea { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-family: 'Poppins', sans-serif; }
+        button { background: #8b5e34; color: white; border: none; padding: 15px; border-radius: 8px; font-size: 1rem; cursor: pointer; transition: 0.3s; }
+        button:hover { background: #6b4725; }
+        
+        #guest-list { text-align: left; margin-top: 30px; max-height: 300px; overflow-y: auto; }
+        .guest-item { background: #f9f9f9; padding: 15px; border-radius: 8px; margin-bottom: 10px; border-left: 3px solid #8b5e34; }
+        .guest-item h4 { margin-bottom: 5px; color: #8b5e34; }
+        .guest-item span { font-size: 0.8rem; background: #ddd; padding: 3px 8px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <!-- BAGIAN SAMPUL (HERO) -->
+    <header class="hero">
+        <p>Undangan Pernikahan</p>
+        <!-- UBAH NAMA PASANGAN DI SINI -->
+        <h1>Rizal & Novitasari</h1>
+        <p>25 Desember 2026</p>
+    </header>
+
+    <!-- BAGIAN MEMPELAI -->
+    <section id="mempelai">
+        <div class="container">
+            <h2>Pasangan Mempelai</h2>
+            <p>Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
+            
+            <h1 class="couple-names">Rizal Karimmustopa</h1>
+            <p class="parents">Putra dari Bpk. H. Hapidin & Ibu Ipah</p>
+            
+            <h1 class="couple-names" style="font-size: 2rem;">&</h1>
+            
+            <h1 class="couple-names">Novitasari</h1>
+            <p class="parents">Putri dari Bpk. Supyani & Ibu Asoh</p>
+        </div>
+    </section>
+
+    <!-- BAGIAN WAKTU DAN LOKASI -->
+    <section id="acara">
+        <div class="container">
+            <h2>Waktu & Lokasi Acara</h2>
+            
+            <div class="event-details">
+                <h3>Akad Nikah</h3>
+                <p><strong>Hari/Tanggal:</strong> Jumat, 25 Desember 2026</p>
+                <p><strong>Pukul:</strong> 08:00 WIB - Selesai</p>
+            </div>
+
+            <div class="event-details">
+                <h3>Resepsi</h3>
+                <p><strong>Hari/Tanggal:</strong> Jumat, 25 Desember 2026</p>
+                <p><strong>Pukul:</strong> 11:00 WIB - Selesai</p>
+                <p><strong>Lokasi:</strong> Kp. Sukamaju Desa Nagraksari</p>
+            </div>
+
+            <!-- UBAH LINK PETA DI SINI (Ganti src="" dengan link embed Google Maps Anda) -->
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126914.54271810565!2d106.74104257121764!3d-6.229272365287413!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3e945e34b9d%3A0x100c5e82dd4b820!2sJakarta!5e0!3m2!1sid!2sid!4v1680000000000!5m2!1sid!2sid" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+
+            <!-- HITUNG MUNDUR -->
+            <div class="countdown" id="countdown">
+                <div class="time-box"><span id="days">00</span> Hari</div>
+                <div class="time-box"><span id="hours">00</span> Jam</div>
+                <div class="time-box"><span id="minutes">00</span> Menit</div>
+                <div class="time-box"><span id="seconds">00</span> Detik</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BAGIAN BUKU TAMU & RSVP -->
+    <section id="bukutamu" style="background: #e9ecef;">
+        <div class="container">
+            <h2>Buku Tamu & RSVP</h2>
+            <p>Kehadiran dan doa restu Bapak/Ibu/Saudara/i merupakan suatu kehormatan bagi kami.</p>
+            
+            <form id="rsvpForm">
+                <input type="text" id="nama" placeholder="Nama Anda" required>
+                <select id="kehadiran" required>
+                    <option value="" disabled selected>Apakah Anda akan hadir?</option>
+                    <option value="Hadir">Ya, Saya akan hadir</option>
+                    <option value="Tidak Hadir">Maaf, saya tidak bisa hadir</option>
+                </select>
+                <textarea id="pesan" rows="4" placeholder="Tuliskan doa & harapan untuk kedua mempelai..." required></textarea>
+                <button type="submit">Kirim Pesan</button>
+            </form>
+
+            <div id="guest-list">
+                <!-- Pesan akan muncul di sini -->
+            </div>
+        </div>
+    </section>
+
+    <!-- JAVASCRIPT UNTUK FITUR INTERAKTIF -->
+    <script>
+        // === 1. FITUR HITUNG MUNDUR (COUNTDOWN) ===
+        // UBAH TANGGAL PERNIKAHAN DI SINI (Format: Bulan Tanggal, Tahun Jam:Menit:Detik)
+        const countDownDate = new Date("Dec 25, 2026 08:00:00").getTime();
+
+        const x = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = countDownDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days.toString().padStart(2, '0');
+            document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+
+            if (distance < 0) {
+                clearInterval(x);
+                document.getElementById("countdown").innerHTML = "<h2>Acara Sedang Berlangsung / Telah Selesai</h2>";
+            }
+        }, 1000);
+
+        // === 2. FITUR BUKU TAMU (Simulasi Sementara) ===
+        // Catatan: Karena ini website statis (HTML), pesan yang diketik hanya muncul di perangkat pengguna.
+        // Untuk membuatnya tersimpan permanen, Anda perlu menyambungkannya ke Google Sheets / Database.
+        const form = document.getElementById('rsvpForm');
+        const guestList = document.getElementById('guest-list');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nama = document.getElementById('nama').value;
+            const kehadiran = document.getElementById('kehadiran').value;
+            const pesan = document.getElementById('pesan').value;
+
+            // Membuat elemen kotak pesan baru
+            const div = document.createElement('div');
+            div.className = 'guest-item';
+            div.innerHTML = `
+                <h4>${nama} <span>${kehadiran}</span></h4>
+                <p>"${pesan}"</p>
+            `;
+            
+            // Menambahkan pesan ke paling atas list
+            guestList.prepend(div);
+            
+            // Mengosongkan form setelah dikirim
+            form.reset();
+            alert("Terima kasih! Pesan Anda telah terkirim.");
+        });
+    </script>
+</body>
+</html>
