@@ -3,195 +3,342 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Undangan Pernikahan - Rizal & Novitasari</title>
+    <title>Undangan Pernikahan - Rizal & karimmustopa</title>
     
-    <!-- Mengambil Font dari Google -->
+    <!-- Mengambil Font dan Ikon -->
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     
     <style>
         /* === PENGATURAN DASAR === */
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Poppins', sans-serif; background-color: #fcf9f6; color: #333; text-align: center; }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #fcf9f6; 
+            color: #333; 
+            overflow: hidden; /* Mengunci scroll sebelum undangan dibuka */
+        }
         h1, h2 { font-family: 'Great Vibes', cursive; color: #8b5e34; }
         
-        /* === BAGIAN SAMPUL (HERO) === */
-        .hero {
-            height: 100vh;
-            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') center/cover;
+        /* === HALAMAN SAMPUL (COVER) === */
+        #cover {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') center/cover;
             color: white;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
+            z-index: 9999;
+            transition: transform 1s ease-in-out, opacity 1s ease-in-out;
         }
-        .hero h1 { font-size: 4rem; color: #fff; margin-bottom: 10px; }
-        .hero p { font-size: 1.2rem; letter-spacing: 2px; }
-        
-        /* === BAGIAN KONTEN UMUM === */
-        section { padding: 60px 20px; }
-        .container { max-width: 800px; margin: 0 auto; background: white; padding: 40px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-        
-        /* === HITUNG MUNDUR === */
-        .countdown { display: flex; justify-content: center; gap: 15px; margin-top: 20px; }
-        .time-box { background: #8b5e34; color: white; padding: 15px; border-radius: 10px; min-width: 80px; }
-        .time-box span { display: block; font-size: 2rem; font-weight: bold; }
-        
-        /* === BAGIAN PASANGAN === */
-        .couple-names { font-size: 3rem; margin: 20px 0; }
-        .parents { font-size: 0.9rem; color: #666; }
+        #cover h1 { font-size: 4rem; color: #fff; margin: 10px 0; }
+        .btn-buka {
+            margin-top: 30px;
+            padding: 12px 30px;
+            background-color: #8b5e34;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: 0.3s;
+            animation: pulse 2s infinite;
+        }
+        .btn-buka:hover { background-color: #6b4725; }
 
-        /* === BAGIAN ACARA & PETA === */
-        .event-details { margin: 30px 0; text-align: left; background: #fafafa; padding: 20px; border-left: 4px solid #8b5e34; }
-        .map-container iframe { width: 100%; height: 350px; border: 0; border-radius: 10px; margin-top: 20px; }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
 
-        /* === BUKU TAMU / RSVP === */
-        form { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; text-align: left; }
-        input, select, textarea { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-family: 'Poppins', sans-serif; }
-        button { background: #8b5e34; color: white; border: none; padding: 15px; border-radius: 8px; font-size: 1rem; cursor: pointer; transition: 0.3s; }
-        button:hover { background: #6b4725; }
+        /* === FORMAT SLIDE (SCROLL SNAP) === */
+        #slider-container {
+            height: 100dvh; /* Menggunakan dvh agar pas di layar HP */
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+            display: none; /* Disembunyikan sampai tombol buka diklik */
+        }
+
+        .slide {
+            height: 100dvh;
+            width: 100vw;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Dekorasi Box Transparan di tengah slide */
+        .glass-box {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto; /* Agar konten panjang bisa di-scroll di dalam box */
+        }
+
+        /* Khusus Slide 1 (Hero) */
+        #slide-1 {
+            background: linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url('https://images.unsplash.com/photo-1520854221256-17451cc331bf?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') center/cover;
+        }
+        #slide-1 h1 { font-size: 4.5rem; margin-top: 10px; }
+
+        /* === KONTEN DALAM SLIDE === */
+        .couple-names { font-size: 2.5rem; margin: 10px 0; color: #8b5e34; }
+        .parents { font-size: 0.9rem; color: #666; margin-bottom: 20px; }
         
-        #guest-list { text-align: left; margin-top: 30px; max-height: 300px; overflow-y: auto; }
-        .guest-item { background: #f9f9f9; padding: 15px; border-radius: 8px; margin-bottom: 10px; border-left: 3px solid #8b5e34; }
-        .guest-item h4 { margin-bottom: 5px; color: #8b5e34; }
-        .guest-item span { font-size: 0.8rem; background: #ddd; padding: 3px 8px; border-radius: 10px; }
+        .event-details { margin: 15px 0; text-align: left; background: #fafafa; padding: 15px; border-left: 4px solid #8b5e34; border-radius: 5px;}
+        .event-details h3 { font-family: 'Poppins', sans-serif; color: #8b5e34; font-size: 1.1rem; margin-bottom: 5px;}
+        .map-container iframe { width: 100%; height: 200px; border: 0; border-radius: 10px; margin-top: 10px; }
+
+        .countdown { display: flex; justify-content: center; gap: 10px; margin-top: 15px; }
+        .time-box { background: #8b5e34; color: white; padding: 10px; border-radius: 8px; min-width: 60px; font-size: 0.8rem;}
+        .time-box span { display: block; font-size: 1.5rem; font-weight: bold; }
+
+        /* Form RSVP */
+        form { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; text-align: left; }
+        input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-family: 'Poppins', sans-serif; font-size: 0.9rem;}
+        button[type="submit"] { background: #8b5e34; color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; }
+        
+        #guest-list { text-align: left; margin-top: 20px; max-height: 150px; overflow-y: auto; font-size: 0.9rem;}
+        .guest-item { background: #f9f9f9; padding: 10px; border-radius: 8px; margin-bottom: 10px; border-left: 3px solid #8b5e34; }
+        
+        /* Petunjuk Scroll */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 20px;
+            animation: bounce 2s infinite;
+            color: #8b5e34;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* === TOMBOL MUSIK MENGAMBANG === */
+        #music-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #8b5e34;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+            display: none; /* Muncul setelah cover dibuka */
+            animation: spin 4s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        .paused { animation-play-state: paused !important; }
+
+        /* Sembunyikan scrollbar untuk estetika */
+        ::-webkit-scrollbar { width: 0px; background: transparent; }
     </style>
 </head>
 <body>
 
-    <!-- BAGIAN SAMPUL (HERO) -->
-    <header class="hero">
-        <p>Undangan Pernikahan</p>
-        <!-- UBAH NAMA PASANGAN DI SINI -->
+    <!-- AUDIO INSTRUMEN MUSIK -->
+    <!-- Anda bisa mengganti link .mp3 di bagian src="" dengan link lagu dari Google Drive (ubah dl=0 jadi raw=1) atau hosting lainnya -->
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- TOMBOL MUSIK MENGAMBANG -->
+    <div id="music-btn" onclick="toggleMusic()">
+        <i class="fas fa-music"></i>
+    </div>
+
+    <!-- HALAMAN SAMPUL (COVER) -->
+    <div id="cover">
+        <p>The Wedding Of</p>
         <h1>Rizal & Novitasari</h1>
-        <p>25 Desember 2026</p>
-    </header>
+        <p>Kepada Yth. Bapak/Ibu/Saudara/i</p>
+        <button class="btn-buka" onclick="bukaUndangan()"><i class="fas fa-envelope-open-text"></i> Buka Undangan</button>
+    </div>
 
-    <!-- BAGIAN MEMPELAI -->
-    <section id="mempelai">
-        <div class="container">
-            <h2>Pasangan Mempelai</h2>
-            <p>Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
-            
-            <h1 class="couple-names">Rizal Karimmustopa</h1>
-            <p class="parents">Putra dari Bpk. H. Hapidin & Ibu Ipah</p>
-            
-            <h1 class="couple-names" style="font-size: 2rem;">&</h1>
-            
-            <h1 class="couple-names">Novitasari</h1>
-            <p class="parents">Putri dari Bpk. Supyani & Ibu Asoh</p>
-        </div>
-    </section>
+    <!-- WADAH SLIDE -->
+    <div id="slider-container">
 
-    <!-- BAGIAN WAKTU DAN LOKASI -->
-    <section id="acara">
-        <div class="container">
-            <h2>Waktu & Lokasi Acara</h2>
-            
-            <div class="event-details">
-                <h3>Akad Nikah</h3>
-                <p><strong>Hari/Tanggal:</strong> Jumat, 25 Desember 2026</p>
-                <p><strong>Pukul:</strong> 08:00 WIB - Selesai</p>
+        <!-- SLIDE 1: JUDUL -->
+        <section class="slide" id="slide-1">
+            <div class="glass-box">
+                <p>Maha Suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan.</p>
+                <h1>Romeo & Juliet</h1>
+                <p>25 Desember 2026</p>
+                <div class="countdown" id="countdown">
+                    <div class="time-box"><span id="days">00</span> Hr</div>
+                    <div class="time-box"><span id="hours">00</span> Jm</div>
+                    <div class="time-box"><span id="minutes">00</span> Mn</div>
+                    <div class="time-box"><span id="seconds">00</span> Dt</div>
+                </div>
             </div>
-
-            <div class="event-details">
-                <h3>Resepsi</h3>
-                <p><strong>Hari/Tanggal:</strong> Jumat, 25 Desember 2026</p>
-                <p><strong>Pukul:</strong> 11:00 WIB - Selesai</p>
-                <p><strong>Lokasi:</strong> Kp. Sukamaju Desa Nagraksari</p>
+            <div class="scroll-indicator">
+                <span>Geser ke Atas</span>
+                <i class="fas fa-chevron-down"></i>
             </div>
+        </section>
 
-            <!-- UBAH LINK PETA DI SINI (Ganti src="" dengan link embed Google Maps Anda) -->
-            <div class="map-container">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126914.54271810565!2d106.74104257121764!3d-6.229272365287413!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3e945e34b9d%3A0x100c5e82dd4b820!2sJakarta!5e0!3m2!1sid!2sid!4v1680000000000!5m2!1sid!2sid" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <!-- SLIDE 2: MEMPELAI -->
+        <section class="slide" style="background-color: #fdfaf6;">
+            <div class="glass-box">
+                <h2>Pasangan Mempelai</h2>
+                <br>
+                <h1 class="couple-names">Rizal Karimmustopa</h1>
+                <p class="parents">Putra keempat dari Bpk. H. hapidin & Ibu Ipah</p>
+                
+                <h1 class="couple-names" style="font-size: 2rem;">&</h1>
+                
+                <h1 class="couple-names">Novitasari</h1>
+                <p class="parents">Putri bungsu dari Bpk. Supyani & Ibu Asoh</p>
             </div>
+            <div class="scroll-indicator"><i class="fas fa-chevron-down"></i></div>
+        </section>
 
-            <!-- HITUNG MUNDUR -->
-            <div class="countdown" id="countdown">
-                <div class="time-box"><span id="days">00</span> Hari</div>
-                <div class="time-box"><span id="hours">00</span> Jam</div>
-                <div class="time-box"><span id="minutes">00</span> Menit</div>
-                <div class="time-box"><span id="seconds">00</span> Detik</div>
+        <!-- SLIDE 3: ACARA & PETA -->
+        <section class="slide" style="background-color: #e9ecef;">
+            <div class="glass-box" style="text-align: left;">
+                <h2 style="text-align: center;">Waktu & Lokasi</h2>
+                
+                <div class="event-details">
+                    <h3><i class="fas fa-ring"></i> Akad Nikah</h3>
+                    <p>Jumat, 25 Desember 2026<br>08:00 WIB - Selesai</p>
+                </div>
+
+                <div class="event-details">
+                    <h3><i class="fas fa-glass-cheers"></i> Resepsi</h3>
+                    <p>Jumat, 25 Desember 2026<br>11:00 WIB - Selesai<br>Kp. Sukamaju Desa Nagraksari, Jampangkulon</p>
+                </div>
+
+                <!-- Peta Google Maps -->
+                <div class="map-container">
+                    <iframe src="'https://maps.app.goo.gl/G5wK8Utb88ot5US68" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
             </div>
-        </div>
-    </section>
+            <div class="scroll-indicator"><i class="fas fa-chevron-down"></i></div>
+        </section>
 
-    <!-- BAGIAN BUKU TAMU & RSVP -->
-    <section id="bukutamu" style="background: #e9ecef;">
-        <div class="container">
-            <h2>Buku Tamu & RSVP</h2>
-            <p>Kehadiran dan doa restu Bapak/Ibu/Saudara/i merupakan suatu kehormatan bagi kami.</p>
-            
-            <form id="rsvpForm">
-                <input type="text" id="nama" placeholder="Nama Anda" required>
-                <select id="kehadiran" required>
-                    <option value="" disabled selected>Apakah Anda akan hadir?</option>
-                    <option value="Hadir">Ya, Saya akan hadir</option>
-                    <option value="Tidak Hadir">Maaf, saya tidak bisa hadir</option>
-                </select>
-                <textarea id="pesan" rows="4" placeholder="Tuliskan doa & harapan untuk kedua mempelai..." required></textarea>
-                <button type="submit">Kirim Pesan</button>
-            </form>
+        <!-- SLIDE 4: BUKU TAMU & RSVP -->
+        <section class="slide" style="background-color: #fdfaf6;">
+            <div class="glass-box">
+                <h2>Buku Tamu & RSVP</h2>
+                <p style="font-size: 0.9rem; margin-top: 10px;">Kehadiran Anda adalah kado terindah bagi kami.</p>
+                
+                <form id="rsvpForm">
+                    <input type="text" id="nama" placeholder="Nama Anda" required>
+                    <select id="kehadiran" required>
+                        <option value="" disabled selected>Konfirmasi Kehadiran</option>
+                        <option value="Hadir">Ya, Saya akan hadir</option>
+                        <option value="Tidak Hadir">Maaf, tidak bisa hadir</option>
+                    </select>
+                    <textarea id="pesan" rows="3" placeholder="Tuliskan doa untuk mempelai..." required></textarea>
+                    <button type="submit">Kirim Pesan</button>
+                </form>
 
-            <div id="guest-list">
-                <!-- Pesan akan muncul di sini -->
+                <div id="guest-list">
+                    <!-- Pesan akan muncul di sini -->
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- JAVASCRIPT UNTUK FITUR INTERAKTIF -->
+    </div>
+
+    <!-- JAVASCRIPT UNTUK INTERAKTIF -->
     <script>
-        // === 1. FITUR HITUNG MUNDUR (COUNTDOWN) ===
-        // UBAH TANGGAL PERNIKAHAN DI SINI (Format: Bulan Tanggal, Tahun Jam:Menit:Detik)
-        const countDownDate = new Date("Dec 25, 2026 08:00:00").getTime();
+        // === 1. FUNGSI BUKA UNDANGAN & MUSIK ===
+        const cover = document.getElementById('cover');
+        const sliderContainer = document.getElementById('slider-container');
+        const bgMusic = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-btn');
+        let isPlaying = false;
 
-        const x = setInterval(function() {
+        function bukaUndangan() {
+            // Animasi cover menghilang ke atas
+            cover.style.transform = "translateY(-100vh)";
+            cover.style.opacity = "0";
+            
+            // Mengaktifkan scroll
+            document.body.style.overflow = "auto";
+            sliderContainer.style.display = "block";
+            
+            // Menampilkan tombol musik dan memutar lagu
+            setTimeout(() => {
+                cover.style.display = "none";
+                musicBtn.style.display = "flex";
+                bgMusic.play();
+                isPlaying = true;
+            }, 1000);
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicBtn.classList.add('paused');
+            } else {
+                bgMusic.play();
+                musicBtn.classList.remove('paused');
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // === 2. HITUNG MUNDUR ===
+        const countDownDate = new Date("Dec 25, 2026 08:00:00").getTime();
+        const timer = setInterval(function() {
             const now = new Date().getTime();
             const distance = countDownDate - now;
 
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-            document.getElementById("days").innerText = days.toString().padStart(2, '0');
-            document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
-            document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
-            document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
-
-            if (distance < 0) {
-                clearInterval(x);
-                document.getElementById("countdown").innerHTML = "<h2>Acara Sedang Berlangsung / Telah Selesai</h2>";
+            if(distance < 0) {
+                clearInterval(timer);
+                return;
             }
+
+            document.getElementById("days").innerText = Math.floor(distance / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+            document.getElementById("hours").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = Math.floor((distance % (1000 * 60)) / 1000).toString().padStart(2, '0');
         }, 1000);
 
-        // === 2. FITUR BUKU TAMU (Simulasi Sementara) ===
-        // Catatan: Karena ini website statis (HTML), pesan yang diketik hanya muncul di perangkat pengguna.
-        // Untuk membuatnya tersimpan permanen, Anda perlu menyambungkannya ke Google Sheets / Database.
+        // === 3. BUKU TAMU SIMULASI ===
         const form = document.getElementById('rsvpForm');
         const guestList = document.getElementById('guest-list');
 
         form.addEventListener('submit', function(e) {
             e.preventDefault();
-            
             const nama = document.getElementById('nama').value;
             const kehadiran = document.getElementById('kehadiran').value;
             const pesan = document.getElementById('pesan').value;
 
-            // Membuat elemen kotak pesan baru
             const div = document.createElement('div');
             div.className = 'guest-item';
-            div.innerHTML = `
-                <h4>${nama} <span>${kehadiran}</span></h4>
-                <p>"${pesan}"</p>
-            `;
+            div.innerHTML = `<h4 style="color:#8b5e34; margin-bottom:5px;">${nama} <span style="font-size:0.7rem; background:#ddd; padding:2px 6px; border-radius:5px; color:#333;">${kehadiran}</span></h4><p>"${pesan}"</p>`;
             
-            // Menambahkan pesan ke paling atas list
             guestList.prepend(div);
-            
-            // Mengosongkan form setelah dikirim
             form.reset();
-            alert("Terima kasih! Pesan Anda telah terkirim.");
+            alert("Terima kasih! Pesan telah terkirim.");
         });
     </script>
 </body>
 </html>
+```eof
